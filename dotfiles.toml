@@ -85,6 +85,12 @@ dst = '.config/kitty'
 src = 'config-xmonad/kitty/kitty.conf.tmpl'
 dst = '.config/kitty/kitty.conf'
 
+# Options for the fluidsynth systemd user service (EnvironmentFile).
+[[mount]]
+condition = "os == 'linux'"
+src = 'config-xmonad/fluidsynth'
+dst = '.config/fluidsynth'
+
 [[mount]]
 src = 'config-xmonad/fontconfig/conf.d'
 dst = '.fonts.conf.d'

@@ -1,0 +1,8 @@
+# Read by the fluidsynth user service after /etc/default/fluidsynth.
+
+# The native PipeWire driver outputs float (the ALSA driver stays at 16 bits,
+# which fluidsynth always dithers).
+
+# note the -z 512 for buffer size, lower if ever playing live throgh pipewire
+
+OTHER_OPTS='-a pipewire -r 48000 -z 512 -o audio.sample-format=float'
