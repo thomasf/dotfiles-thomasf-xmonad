@@ -1,0 +1,26 @@
+#!/bin/bash
+#
+# Pick a pass entry with rofi and copy its password to the clipboard
+# (pass show -c), with a notification for the result.
+#
+
+store="${PASSWORD_STORE_DIR:-${HOME}/.password-store}"
+
+entry=$(
+  cd "$store" &&
+    find . -name '*.gpg' -not -path './.git/*' |
+      sed 's|^\./||; s|\.gpg$||' |
+      sort |
+      dmenu -p pass
+) || exit 0
+[ -n "$entry" ] || exit 0
+
+# Not $(...): the xclip that pass forks to own the clipboard inherits
+# stdout/stderr and would keep a pipe open until the clipboard changes.
+out=$(mktemp) || exit 1
+trap 'rm -f "$out"' EXIT
+if pass show -c "$entry" >"$out" 2>&1; then
+  notify-send -a pass -u low "pass" "$(cat "$out")"
+else
+  notify-send -a pass -u critical "pass: $entry" "$(cat "$out")"
+fi
