@@ -123,6 +123,7 @@ myKeys host pal xpc conf=
   , ("M-o e",       spawnhmw "e")
   , ("M-o n",       spawnhm  "nautilus")
   , ("M-o p",       spawnh'  "x.pass")
+  , ("M-o S-p",     spawnh'  "opx rofi")
   , ("M-o a",       addName  "Run default workspace launcher script" $ bindOnProtectedWorkspace workspaceAction maybeWorkspaceAction)
   ] ++
   subtitle "Other window actions": mkNamedKeymap conf
