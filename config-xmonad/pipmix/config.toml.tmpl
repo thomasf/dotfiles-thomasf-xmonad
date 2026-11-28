@@ -1,0 +1,24 @@
+# pipmix configuration
+
+{{- if eq .hostname "flam"}}
+[meter]
+always = true
+{{/* [debug] */}}
+{{/* http = "localhost:9348" */}}
+{{/* log = true */}}
+{{- end}}
+
+[default]
+outputs = "active"
+
+[[default.hide]]
+match = { type = "playback", name = "^FluidSynth$" }
+when = "silent"
+after = "5s"
+
+[[default.hide]]
+match = { type = "playback", name = "^mpd.PipeWire" }
+when = "silent"
+after = "10s"
+
+

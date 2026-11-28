@@ -85,6 +85,10 @@ dst = '.config/kitty'
 src = 'config-xmonad/kitty/kitty.conf.tmpl'
 dst = '.config/kitty/kitty.conf'
 
+[[template]]
+src = 'config-xmonad/pipmix/config.toml.tmpl'
+dst = '.config/pipmix/config.toml'
+
 # Options for the fluidsynth systemd user service (EnvironmentFile).
 [[mount]]
 condition = "os == 'linux'"
