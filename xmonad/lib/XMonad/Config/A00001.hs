@@ -805,7 +805,7 @@ myScratchPads = [ NS "largeTerminal" (term "largeTerminal") (res =? scratch "lar
     scratch sname = "scratchpad_" ++ sname
     -- PATHENV_SKIP keeps the shell from running pathenv for the
     -- workspace the scratchpad happens to be opened on.
-    term sname = " env PATHENV_SKIP=1 alacritty " ++ " --class " ++ scratch sname
+    term sname = " env PATHENV_SKIP=1 term" ++ " --class " ++ scratch sname
     termScratch scmd = NS scmd (inTerm' scmd scmd) (res =? scratch scmd)
     inTerm' sname scmd = term sname ++ " -e " ++  scmd
     res = resource
