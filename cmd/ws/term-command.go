@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"errors"
+	"flag"
 	"log"
 	"maps"
 	"os"
@@ -28,34 +29,43 @@ var (
 )
 
 func newTermCommand() *ffcli.Command {
+	fs := flag.NewFlagSet("ws term", flag.ContinueOnError)
+	workspace := fs.String("workspace", "", "set WS_WORKSPACE to `name` instead of the current workspace")
 	return &ffcli.Command{
 		Name:       "term",
-		ShortUsage: "ws term [terminal arguments]",
+		ShortUsage: "ws term [-workspace name] [-- terminal arguments]",
 		ShortHelp:  "start a terminal emulator in the current workspace",
-		LongHelp: `Term starts the first terminal emulator found in $PATH, passing it args
-unparsed. It sets WS_WORKSPACE to the current workspace, where the
-terminal opens. On a workspace with a suffix in .bot, .logs, or .test
-it lets critty accept remote control.`,
+		LongHelp: `Term starts the first terminal emulator found in $PATH, passing it any
+arguments after -- unparsed. It sets WS_WORKSPACE to the current workspace
+(or -workspace if given), where the terminal opens. On a workspace with a
+suffix in .bot, .logs, or .test it lets critty accept remote control.`,
+		FlagSet:   fs,
 		UsageFunc: commandUsage,
 		Exec: func(ctx context.Context, args []string) error {
-			return runTerm(args)
+			return runTerm(Workspace(*workspace), args)
 		},
 	}
 }
 
 // runTerm starts the first terminal emulator found in $PATH, passing it args
-// unparsed. It sets WS_WORKSPACE to the current workspace, where the
-// terminal opens; see [contextWorkspace]. On a workspace with a suffix in
-// remoteControlSuffixes it lets critty accept remote control; see
-// [remoteControlName].
-func runTerm(args []string) error {
+// unparsed. It sets WS_WORKSPACE to workspace if non-empty, or else the
+// current workspace, where the terminal opens; see [contextWorkspace]. On a
+// workspace with a suffix in remoteControlSuffixes it lets critty accept
+// remote control; see [remoteControlName].
+func runTerm(workspace Workspace, args []string) error {
 	vlog("term: starting terminal with args %v", args)
 	env := make(map[string]string)
-	if w, err := currentWorkspace(); err != nil {
+	w := workspace
+	if w != "" {
+		vlog("term: using workspace override %q", w)
+	} else if cur, err := currentWorkspace(); err != nil {
 		vlog("term: failed to get current workspace: %v", err)
 		log.Print(err)
 	} else {
-		vlog("term: current workspace is %q", w)
+		vlog("term: current workspace is %q", cur)
+		w = cur
+	}
+	if w != "" {
 		env["WS_WORKSPACE"] = string(w)
 		if suffix, _ := w.suffix(); os.Getenv("CRITTY_REMOTE_CONTROL") == "" &&
 			(alwaysRemoteControl || slices.Contains(remoteControlSuffixes, suffix)) {

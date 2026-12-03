@@ -9,7 +9,7 @@
 set -e
 
 if hash ws 2>/dev/null; then
-  exec ws term "$@"
+  exec ws term -- "$@"
 fi
 
 if hash alacritty 2>/dev/null; then

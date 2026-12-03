@@ -24,7 +24,7 @@
 //	ws [-v] rename [name]
 //	ws [-v] window [-all] [-width pct] [-height pct]
 //	ws [-v] run [-prompt prompt] [-lines n] [-width pct] [-term | -sudo | -hold] [cmd [args...]]
-//	ws [-v] term [terminal arguments]
+//	ws [-v] term [-workspace name] [-- terminal arguments]
 //	ws [-v] emacs list [-global | -visible | target]
 //	ws [-v] emacs read [-lines n | -full] [-no-redact] [-ansi] [-no-trim] [-region] [-no-header] [-except target] (-global | -visible)
 //	ws [-v] emacs read [-lines n | -full] [-no-redact] [-ansi] [-no-trim] [-region] [-no-header] target...
@@ -148,7 +148,7 @@ func prepareArgs(args []string) []string {
 		return args
 	}
 	switch args[subIdx] {
-	case "term", "rofi":
+	case "rofi":
 		next := args[subIdx+1]
 		if next == "--" {
 			return args
